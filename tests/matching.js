@@ -12,6 +12,18 @@ const cases = [
     [false, '', true, 'steam_app_0'],
     [false, '', true, 'steam_app_730_helper'],
     [false, '', true, 'steam', 'Steam'],
+    [false, '1808500', false, null, null],
+    [false, '.*', false, 'steam_app_1808500'],
+    [false, 'MyGame', false, 'MyGame Helper'],
+    [false, '', true, 'steam_app_730\nother'],
+    [false, '', true, 'steam_app_-1'],
+    [false, '', true, 'steam_app_７３０'],
+    [false, '123, 123', false, 'steam_app_0123'],
+    [false, '', true, 'steam_app_' + '9'.repeat(10000) + 'x'],
+    [true, '  , 730, ,730,', false, 'other', 'steam_app_730'],
+    [true, '730, MyGame', true, 'mygame'],
+    [true, 'Example.Game+Beta', false, 'example.game+beta'],
+    [false, 'Example.Game+Beta', false, 'exampleXgamebeta'],
 ];
 for (const [expected, ...args] of cases) {
     if (matchesGame(...args) !== expected)

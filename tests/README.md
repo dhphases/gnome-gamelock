@@ -1,5 +1,20 @@
 # Release checks
 
+`make verify` tests game identifiers, checks schema syntax, builds the ZIP
+and verifies the file allowlist, contents, metadata and checksum. To compare a
+downloaded release with the matching checkout, run `python3 tests/package.py DIR`
+with both the ZIP and SHA256SUMS in DIR. The source checks flag some sensitive
+APIs for review; they cannot establish that arbitrary code is safe.
+
+On GNOME Shell 50 with Xwayland, `xmessage`, `dbus-run-session`, Bash and
+`gnome-extensions`, run `make desktop-test`. This runs an isolated headless
+Shell with temporary settings, three virtual monitors and simulated game
+windows. It checks confinement, focus cycling, monitor changes, settings,
+preferences, Super handling and cleanup. It does not launch a real game.
+Run only on trusted code: the temporary session is not a security sandbox.
+
+## Manual checks
+
 Use a separate GNOME 50 Wayland session with at least two displays. Install the built ZIP and enable the extension as described in the README.
 
 1. Verify a normal desktop app and an unlisted game can cross monitors.
