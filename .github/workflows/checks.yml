@@ -24,7 +24,7 @@ jobs:
       - name: Check JavaScript and test harness
         run: |
           bash -n tests/desktop.sh
-          eslint --no-eslintrc --env es6 --global global --global console --global print \
+          eslint --format json --no-eslintrc --env es6 --global global --global console --global print \
             --parser-options '{"ecmaVersion":2020,"sourceType":"module"}' \
             --rule 'no-eval:error' --rule 'no-implied-eval:error' --rule 'no-new-func:error' \
             --rule 'no-unused-vars:error' --rule 'no-undef:error' --rule 'no-unreachable:error' \
