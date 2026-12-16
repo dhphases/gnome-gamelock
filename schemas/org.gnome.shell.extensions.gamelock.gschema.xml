@@ -1,0 +1,24 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.gamelock" path="/org/gnome/shell/extensions/gamelock/">
+    <key name="games" type="s">
+      <default>'1808500'</default>
+      <summary>Comma-separated Steam app IDs or window classes</summary>
+    </key>
+    <key name="all-steam" type="b">
+      <default>false</default>
+      <summary>Include all windows with a numeric Steam game class</summary>
+    </key>
+    <key name="fullscreen-only" type="b">
+      <default>true</default>
+      <summary>Only lock fullscreen games</summary>
+    </key>
+    <key name="block-super" type="b">
+      <default>true</default>
+      <summary>Suppress the overview shortcut during gameplay</summary>
+    </key>
+    <key name="monitor" type="s">
+      <default>''</default>
+      <summary>Optional monitor connector for fullscreen games</summary>
+    </key>
+  </schema>
+</schemalist>

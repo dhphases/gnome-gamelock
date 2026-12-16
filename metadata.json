@@ -1,0 +1,10 @@
+{
+    "uuid": "gamelock@dhphases.github.io",
+    "name": "GameLock",
+    "description": "Keep the pointer on the focused game's monitor, even in inventory menus. Switch windows to release it.",
+    "shell-version": ["50"],
+    "url": "https://github.com/dhphases/gnome-gamelock",
+    "settings-schema": "org.gnome.shell.extensions.gamelock",
+    "version": 1,
+    "version-name": "1.0.0"
+}
